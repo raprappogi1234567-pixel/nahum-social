@@ -13,7 +13,7 @@ body::before{content:"";position:fixed;inset:-18px;z-index:-2;background:url("ht
 body::after{content:none}
 .wrap{width:min(100%,560px);text-align:center;position:relative}
 .profile-photo{width:124px;height:124px;object-fit:cover;object-position:center 28%;margin:0 auto 24px;border-radius:50%;border:2px solid #ffffff80;box-shadow:0 14px 40px #0009;display:block}
-h1{font-size:clamp(34px,8vw,54px);letter-spacing:.12em;margin:0;font-weight:850;text-shadow:0 3px 22px #000}
+h1{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(30px,7.2vw,50px);letter-spacing:.08em;margin:0;font-weight:950;text-shadow:0 3px 22px #000;line-height:1}.brand-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid #f5f5f5;border-radius:8px;background:#080808;color:#fff;font-size:19px;font-weight:1000;letter-spacing:-.12em;transform:skew(-8deg);box-shadow:4px 4px 0 #777}.brand-word{font-style:italic;letter-spacing:.045em;text-transform:uppercase;text-shadow:2px 2px 0 #777,4px 4px 0 #111}
 .sub{color:#ddd;margin:12px 0 34px;font-size:14px;letter-spacing:.08em;text-shadow:0 2px 12px #000}
 .links{display:grid;gap:13px}
 .link{display:flex;align-items:center;gap:16px;padding:17px 19px;border:1px solid #ffffff40;border-radius:16px;background:rgba(15,15,15,.72);color:#f5f5f5;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s,background .2s;backdrop-filter:blur(14px);box-shadow:0 8px 28px #0005}
@@ -25,7 +25,7 @@ h1{font-size:clamp(34px,8vw,54px);letter-spacing:.12em;margin:0;font-weight:850;
 </head>
 <body><main class="wrap">
 <img class="profile-photo" src="/profile.webp" alt="Nahum">
-<h1>NAHUM SOCIAL</h1>
+<h1><span class="brand-mark" aria-label="NS logo">NS</span><span class="brand-word">NAHUM SOCIAL</span></h1>
 <p class="sub">FIND ME AROUND THE INTERNET</p>
 <nav class="links" aria-label="Social media links">
 <a class="link" href="https://www.facebook.com/share/1Ci4qouWb5/" target="_blank" rel="noopener"><span class="icon">f</span><span><span class="name">Facebook</span><span class="handle">Connect with me</span></span><span class="arrow">↗</span></a>
