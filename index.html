@@ -22,7 +22,7 @@ h1{display:flex;align-items:center;justify-content:center;margin:0;line-height:.
 .name{display:inline-block;position:relative;font-family:Impact,"Arial Black",sans-serif;font-weight:1000;font-size:19px;font-style:italic;letter-spacing:.015em;text-transform:uppercase;color:#ff4fa8;-webkit-text-stroke:.45px #ff4fa8;text-shadow:2px 2px 0 #a51562,4px 4px 0 #250817;transform:skew(-11deg) scaleX(1.04)}.name::after{content:"";display:block;height:3px;width:42px;margin-top:4px;background:linear-gradient(90deg,#ff4fa8,transparent);transform:skew(-25deg)}.handle{display:block;color:#c5c5c5;font-size:12px;margin-top:4px}.arrow{margin-left:auto;color:#ddd;font-size:20px}
 .foot{color:#ccc;font-size:11px;letter-spacing:.12em;margin-top:32px}
 
-.music-card{margin:0 0 24px;padding:16px;border:1px solid #ff4fa855;border-radius:18px;background:#101010;box-shadow:0 10px 30px #0007;text-align:left}.music-heading{color:#ff4fa8;font-size:10px;font-weight:900;letter-spacing:.2em}.music-title{font-family:Impact,"Arial Black",sans-serif;font-size:24px;font-style:italic;color:#ff4fa8;letter-spacing:.04em;margin-top:5px}.music-artist{font-size:12px;color:#ccc;margin:0 0 12px;letter-spacing:.08em}.play-song{width:100%;margin:0 0 12px;padding:13px 16px;border:1px solid #ff4fa8;background:linear-gradient(110deg,#ff4fa8,#a91662);color:#fff;border-radius:12px;font-size:13px;font-weight:900;letter-spacing:.12em;cursor:pointer}.play-song:disabled{opacity:.6;cursor:wait}.music-note{font-size:10px;color:#aaa;margin:8px 0 0;letter-spacing:.04em}
+.music-card{margin:0 0 24px;padding:16px;border:1px solid #ff4fa855;border-radius:18px;background:#101010;box-shadow:0 10px 30px #0007;text-align:left}.music-heading{color:#ff4fa8;font-size:10px;font-weight:900;letter-spacing:.2em}.music-title{font-family:Impact,"Arial Black",sans-serif;font-size:24px;font-style:italic;color:#ff4fa8;letter-spacing:.04em;margin-top:5px}.music-artist{font-size:12px;color:#ccc;margin:0 0 12px;letter-spacing:.08em}.music-note{font-size:10px;color:#aaa;margin:8px 0 0;letter-spacing:.04em}
 .ml-card{margin:0 0 24px;padding:17px 19px;border:1px solid #ffffff40;border-radius:16px;background:rgba(15,15,15,.78);text-align:left;box-shadow:0 8px 28px #0005}.ml-heading{font-family:Impact,"Arial Black",sans-serif;font-style:italic;color:#ff4fa8;font-size:20px;letter-spacing:.04em}.ml-row{display:flex;justify-content:space-between;gap:12px;padding-top:11px;color:#ccc;font-size:12px}.ml-row strong{color:#fff;font-size:14px;overflow-wrap:anywhere;text-align:right}.ml-value{display:flex;align-items:center;gap:8px}.copy-btn{border:1px solid #ff4fa877;background:#ff4fa81a;color:#ff79ba;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.06em;cursor:pointer}.copy-btn:active{transform:scale(.96)}
 </style>
 </head>
@@ -30,7 +30,7 @@ h1{display:flex;align-items:center;justify-content:center;margin:0;line-height:.
 <img class="profile-photo" src="/profile.webp" alt="Nahum">
 <h1><span class="brand-word">NAHUM SOCIAL</span></h1>
 <p class="sub">FIND ME AROUND THE INTERNET</p>
-<section class="music-card" aria-label="Featured song"><div class="music-heading">NOW PLAYING</div><div class="music-title">SULITIN</div><div class="music-artist">GUDDHIST GUNITATA</div><button class="play-song" id="play-song" type="button" disabled>LOADING PLAYER...</button><div id="spotify-embed"></div><p class="music-note" id="music-note">Tap once to start Sulitin. Your browser may block sound from autoplaying.</p></section>
+<section class="music-card" aria-label="Featured song"><div class="music-heading">NOW PLAYING</div><div class="music-title">SULITIN</div><div class="music-artist">GUDDHIST GUNITATA</div><div id="spotify-embed"></div><p class="music-note" id="music-note">Trying to play automatically. If your browser blocks autoplay, use the Spotify player controls.</p></section>
 <section class="ml-card" aria-label="Mobile Legends account"><div class="ml-heading">MOBILE LEGENDS</div><div class="ml-row"><span>USERNAME</span><span class="ml-value"><strong>Rapidooottt.</strong><button class="copy-btn" type="button" data-copy="Rapidooottt.">COPY</button></span></div><div class="ml-row"><span>ID</span><span class="ml-value"><strong>611729770 (10098)</strong><button class="copy-btn" type="button" data-copy="611729770 (10098)">COPY</button></span></div></section>
 <nav class="links" aria-label="Social media links">
 <a class="link" href="https://www.facebook.com/share/1Ci4qouWb5/" target="_blank" rel="noopener"><span class="icon">f</span><span><span class="name">Facebook</span><span class="handle">Connect with me</span></span><span class="arrow">↗</span></a>
@@ -40,22 +40,16 @@ h1{display:flex;align-items:center;justify-content:center;margin:0;line-height:.
 </nav><p class="foot">MADE TO CONNECT · NAHUM</p>
 </main><script>
 let spotifyController=null;
-const playSongButton=document.getElementById('play-song');
 window.onSpotifyIframeApiReady=(IFrameAPI)=>{
  const element=document.getElementById('spotify-embed');
  const options={uri:'spotify:track:6P6kqSItGVs18oP1OXxGJP',width:'100%',height:152};
  IFrameAPI.createController(element,options,(controller)=>{
   spotifyController=controller;
-  playSongButton.disabled=false;
-  playSongButton.textContent='▶ PLAY SULITIN';
+  // Attempt playback as soon as the Spotify player is ready.
+  spotifyController.play();
+  document.getElementById('music-note').textContent='Autoplay requested. If your browser blocks automatic sound, tap Play in the Spotify player.';
  });
 };
-playSongButton.addEventListener('click',()=>{
- if(!spotifyController)return;
- spotifyController.play();
- playSongButton.textContent='PLAY REQUESTED';
- document.getElementById('music-note').textContent='If playback does not start, press Play inside the Spotify player.';
-});
 document.querySelectorAll('.copy-btn').forEach(button=>button.addEventListener('click',async()=>{
  const value=button.dataset.copy;
  try{await navigator.clipboard.writeText(value);button.textContent='COPIED!'}
